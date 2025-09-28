@@ -7,20 +7,21 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <header>
-    <h1>What should we do today?</h1>
+    <h1>random</h1>
 </header>
 <body>
-    <div class="random-choice">
-        <h2>Press the button</h2>
-        <button onclick="getRandomItem()">Get Random Activity</button>
-        <div id="result"></div>
-        <script>
+    <script>
             async function getRandomItem() {
                 const response = await fetch("/random");
                 const data = await response.json();
                 document.getElementById("result").textContent = data.item;
             }
-        </script>
+    </script>
+    <div class="random-choice">
+        <div id="result"></div>
+    </div>
+    <div class="button-container">
+        <button onclick="getRandomItem()">Next</button>
     </div>
 </body>
 <footer>
