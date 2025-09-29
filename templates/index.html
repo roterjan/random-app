@@ -6,25 +6,27 @@
     <title>Random App</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<header>
-    <h1>random</h1>
-</header>
 <body>
-    <script>
+    <header>
+        <h1>random</h1>
+    </header>
+    <main>
+        <script>
             async function getRandomItem() {
                 const response = await fetch("/random");
                 const data = await response.json();
                 document.getElementById("result").textContent = data.item;
             }
-    </script>
-    <div class="random-choice">
-        <div id="result"></div>
-    </div>
-    <div class="button-container">
-        <button onclick="getRandomItem()">Next</button>
-    </div>
+        </script>
+        <div class="random-choice">
+            <div id="result"></div>
+        </div>
+        <div class="button-container">
+            <button onclick="getRandomItem()">Next</button>
+        </div>
+    </main>
+    <footer>
+        <p id="footer-text">&copy; 2025 Random App</p>
+    </footer>
 </body>
-<footer>
-    <p>&copy; 2025 Random App</p>
-</footer>
 </html>
